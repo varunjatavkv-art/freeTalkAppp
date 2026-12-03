@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "start": "nodemon --watch src -e ts --delay 500ms --exec \"npm run build && node ./dist/main.js\""
   },
   "repository": {
     "type": "git",
@@ -16,5 +18,12 @@
   "bugs": {
     "url": "https://github.com/varunjatavkv-art/freeTalkAppp/issues"
   },
-  "homepage": "https://github.com/varunjatavkv-art/freeTalkAppp#readme"
+  "homepage": "https://github.com/varunjatavkv-art/freeTalkAppp#readme",
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
 }
