@@ -4,6 +4,7 @@ const router = Router();
 router.post("/api/post/update/:id", async (req, res, next) => {
     const { id } = req.params;
     const { title, content } = req.body;
+    console.log(id, title, content);
     if (!id) {
         const error = new Error("post id is required");
         error.status = 400;

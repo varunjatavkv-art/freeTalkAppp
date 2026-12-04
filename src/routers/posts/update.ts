@@ -13,6 +13,8 @@ router.post(
   async (req: Request, res: Response, next: NextFunction) => {
     const { id } = req.params;
     const { title, content } = req.body;
+    console.log(id, title, content);
+
     if (!id) {
       const error = new Error("post id is required") as CustomError;
       error.status = 400;

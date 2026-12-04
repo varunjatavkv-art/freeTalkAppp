@@ -5,9 +5,39 @@ import express, {
 } from "express";
 import { config } from "dotenv";
 import { dbConnect } from "./db/database.js";
+import {
+  newPostRouter,
+  deletePostRouter,
+  updatePostRouter,
+  showPostRouter,
+  newCommentRouter,
+  deleteCommentRouter,
+} from "./routers/index.js";
+import cors from "cors";
+
 config();
 const app = express();
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(
+  cors({
+    origin: "*",
+    optionsSuccessStatus: 200,
+  }),
+);
+
+app.use(newPostRouter);
+app.use(deletePostRouter);
+app.use(showPostRouter);
+app.use(updatePostRouter);
+app.use(newCommentRouter);
+app.use(deleteCommentRouter);
+
+app.all("/{*path}", (req: Request, res: Response, next: NextFunction) => {
+  const error = new Error("not found") as CustomError;
+  error.status = 404;
+  next(error);
+});
 
 declare global {
   interface CustomError extends Error {
@@ -24,8 +54,8 @@ app.use(
     res.status(500).json({ message: "Something went wrong!" });
   },
 );
-app.use(express.urlencoded({ extended: true }));
-const port = 3000;
+
+const port = process.env.PORT;
 
 if (!process.env.MONGO_URI) {
   throw new Error("Mongo Uri is not defined !");
@@ -33,6 +63,6 @@ if (!process.env.MONGO_URI) {
   dbConnect(process.env.MONGO_URI);
 }
 
-app.listen(3000, () => {
+app.listen(port, () => {
   console.log(`Server is up and running on port: ${port}`);
 });

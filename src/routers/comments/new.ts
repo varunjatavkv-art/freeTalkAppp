@@ -10,12 +10,13 @@ import Post from "../../models/posts.js";
 const router = Router();
 
 router.post(
-  "/api/comment/new:postId",
+  "/api/comment/new/:postId",
   async (req: Request, res: Response, next: NextFunction) => {
     const { userName, content } = req.body;
     const { postId } = req.params;
+
     try {
-      if (content) {
+      if (!content) {
         const error = new Error("Content is required") as CustomError;
         error.status = 400;
         return next(error);
@@ -30,7 +31,7 @@ router.post(
       const updatedPost = await Post.findOneAndUpdate(
         { _id: postId },
         { $push: { comments: newComment } },
-        { new: true },
+        { returnDocument: "after" },
       );
 
       res.status(201).json({ message: "New Comment is created!", updatedPost });

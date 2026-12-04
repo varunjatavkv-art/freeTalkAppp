@@ -11,7 +11,7 @@ const postSchema = new Schema({
     comments: [
         {
             type: Schema.ObjectId,
-            ref: "Comments",
+            ref: "Comment",
         },
     ],
 });
