@@ -3,13 +3,19 @@ import { config } from "dotenv";
 import { dbConnect } from "./db/database.js";
 import { newPostRouter, deletePostRouter, updatePostRouter, showPostRouter, newCommentRouter, deleteCommentRouter, } from "./routers/index.js";
 import cors from "cors";
+import cookieSession from "cookie-session";
 config();
 const app = express();
+app.set("trust proxy", true);
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: false }));
 app.use(cors({
     origin: "*",
     optionsSuccessStatus: 200,
+}));
+app.use(cookieSession({
+    signed: false,
+    secure: false,
 }));
 app.use(newPostRouter);
 app.use(deletePostRouter);
@@ -34,6 +40,9 @@ if (!process.env.MONGO_URI) {
 }
 else {
     dbConnect(process.env.MONGO_URI);
+}
+if (!process.env.JWT_KEY) {
+    throw new Error("JWT Key is not defined !");
 }
 app.listen(port, () => {
     console.log(`Server is up and running on port: ${port}`);
