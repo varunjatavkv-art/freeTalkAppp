@@ -1,2 +1,2 @@
-export * from "./services/authentication.js";
+export * from "./src/services/authentication.js";
 //# sourceMappingURL=index.d.ts.map

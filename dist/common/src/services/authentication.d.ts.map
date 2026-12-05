@@ -1,0 +1,1 @@
+{"version":3,"file":"authentication.d.ts","sourceRoot":"","sources":["../../../../common/src/services/authentication.ts"],"names":[],"mappings":"AAKA,qBAAa,cAAc;IACnB,SAAS,CAAC,QAAQ,EAAE,MAAM,mBAK/B;IAEK,UAAU,CAAC,cAAc,EAAE,MAAM,EAAE,gBAAgB,EAAE,MAAM,oBAMhE;CACF;AAED,eAAO,MAAM,qBAAqB,gBAAuB,CAAC"}
